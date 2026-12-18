@@ -4,7 +4,10 @@ sed -i -e 's/^HOOKS=(base.*/HOOKS=(base asahi udev autodetect microcode modconf 
 	/etc/mkinitcpio.conf
 
 if [ "$FSTYPE" = "btrfs" ]; then
+	# autodetect runs in the build chroot and sees the build host's filesystem,
+	# so name btrfs' module and fsck helper explicitly
 	sed -i -e 's/^MODULES=()/MODULES=(btrfs)/' \
+		-e 's/^BINARIES=()/BINARIES=(fsck.btrfs)/' \
 		/etc/mkinitcpio.conf
 fi
 
